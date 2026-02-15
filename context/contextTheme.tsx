@@ -8,14 +8,13 @@ const ThemeContext = createContext({
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  // دمج الحالة الافتراضية مع قراءة localStorage مباشرة (اختياري)
-  const [theme, setTheme] = useState('light');
-
-  useEffect(() => {
-    // قراءة الثيم المخزن عند أول تشغيل
-    const saved = localStorage.getItem('theme') || 'light';
-    setTheme(saved);
-  }, []);
+  // Initialize state with stored theme value
+  const [theme, setTheme] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('theme') || 'light';
+    }
+    return 'light';
+  });
 
   useEffect(() => {
     // تحديث كلاس الـ HTML وحفظ الثيم في localStorage
